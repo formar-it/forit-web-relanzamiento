@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "dist-" + MODE)
 BLOB = json.load(open(os.path.join(ROOT, "blobmap.json")))
-CAL = "https://calendar.app.google/sSFj8aHjBsR7zkz29"
+CAL = "https://cal.com/forit-software/30min"
 WA = "https://wa.me/5491169072681"
 WA_TXT = WA + "?text=Hola%2C%20quiero%20consultar%20por%20un%20desarrollo"
 
@@ -79,7 +79,7 @@ def fix_links(s):
     s = re.sub(r'href="([A-Za-z]+)\.dc\.html(#[^"]*)?"', rep, s)
     s = re.sub(r'/_blob/([0-9a-f]{32})', lambda m: "/img/" + BLOB[m.group(1)], s)
     # links externos: agenda y WhatsApp en pestaña nueva
-    s = re.sub(r'<a ([^>]*?)href="(https://calendar\.app\.google/[^"]+|https://wa\.me/[^"]+|https://www\.linkedin\.com/[^"]+)"',
+    s = re.sub(r'<a ([^>]*?)href="(https://calendar\.app\.google/[^"]+|https://cal\.com/[^"]+|https://wa\.me/[^"]+|https://www\.linkedin\.com/[^"]+)"',
                r'<a \1href="\2" target="_blank" rel="noopener"', s)
     # botón flotante de WhatsApp con mensaje precargado
     s = s.replace('<a class="wa" href="%s"' % WA, '<a class="wa" href="%s"' % WA_TXT)
