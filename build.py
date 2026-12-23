@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "dist-" + MODE)
 BLOB = json.load(open(os.path.join(ROOT, "blobmap.json")))
-CAL = "https://calendar.app.google/L4htNKd7kJxq9yXY7"
+CAL = "https://calendar.app.google/sSFj8aHjBsR7zkz29"
 WA = "https://wa.me/5491169072681"
 WA_TXT = WA + "?text=Hola%2C%20quiero%20consultar%20por%20un%20desarrollo"
 
