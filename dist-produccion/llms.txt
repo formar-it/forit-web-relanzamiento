@@ -1,0 +1,27 @@
+# ForIT Software Factory
+
+> Software factory de Buenos Aires, Argentina, que trabaja para todo el mundo. Desarrolla software a medida (apps, sistemas de gestión, tiendas online), automatización de procesos con IA, outsourcing y staffing IT, y hosting. Lema: Conectamos Futuros.
+
+Contacto: agenda de reuniones https://calendar.app.google/L4htNKd7kJxq9yXY7 · WhatsApp +54 9 11 6907-2681 · forit@fundacionformar.ar
+
+## Servicios
+- [Servicios](https://forit.ar/servicios/): Software a medida, IA para empresas, outsourcing, staffing IT y hosting para pymes de Argentina y Latinoamérica. Agendá una reunión.
+- [Desarrollo de software](https://forit.ar/desarrollo-de-software/): Apps y sistemas de gestión hechos a la medida de tu empresa: el producto y los datos son tuyos, sin licencias. Desde Buenos Aires, Argentina para el mundo.
+- [IA para empresas](https://forit.ar/ia-para-empresas/): Automatizamos carga de datos, atención al cliente con bots, controles y reportes con inteligencia artificial. Empezamos chico y sin riesgos.
+- [Outsourcing IT](https://forit.ar/outsourcing-it/): Alquilá un equipo de desarrollo por horas mensuales (tech lead, PM y developers) que gestiona tu proyecto de punta a punta.
+- [Staffing IT](https://forit.ar/staffing-it/): Sumá a tu empresa talento IT entrenado en proyectos reales, listo para trabajar. Desde Buenos Aires, Argentina para el mundo.
+- [Hosting](https://forit.ar/hosting/): Alojamos el software que desarrollamos: un solo proveedor para el desarrollo, el alojamiento y las actualizaciones.
+
+## Casos de éxito
+- [ZLE Store](https://forit.ar/casos/zle-store/): Tienda online mayorista a medida: pedidos, remitos, stock en varios locales y depósitos, usuarios y permisos, y app para el depósito.
+- [AMIA](https://forit.ar/casos/amia/): Software de reclutamiento (ATS) a medida para el servicio de empleo de AMIA: candidatos, vacantes, pagos y reportes en un solo sistema.
+- [La Liga](https://forit.ar/casos/la-liga/): App mobile para una liga de fútbol infantil: fixture, resultados en vivo, fichajes y pagos de cuotas de 150 clubes en una sola app.
+- [El Click](https://forit.ar/casos/el-click/): Plataforma de venta de bolsones agroecológicos, autoadministrable y sin costos extras por venta, con pedidos y entrega semanal.
+- [Montessori Sunrise](https://forit.ar/casos/montessori-sunrise/): App de gestión escolar: observación de cada niño, actividades de los guías, comunicación con las familias y cobro de cuotas.
+- [Quality Travel](https://forit.ar/casos/quality-travel/): Plataforma dinámica y autoadministrable de venta de tours, itinerarios y circuitos para operadores turísticos.
+- [Estación R](https://forit.ar/casos/estacion-r/): Plataforma para vender, administrar y dictar cursos online sincrónicos y asincrónicos, con pagos integrados.
+
+## Empresa
+- [Nosotros](https://forit.ar/nosotros/)
+- [Contacto](https://forit.ar/contacto/)
+- [Preguntas frecuentes](https://forit.ar/#preguntas)

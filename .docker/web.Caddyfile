@@ -1,0 +1,32 @@
+{
+	admin off
+	auto_https off
+}
+
+:4173 {
+	root * /srv
+	encode gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		-Server
+	}
+	header /img/* Cache-Control "public, max-age=604800"
+
+	# Redirecciones desde la web anterior
+	redir /services /servicios/ permanent
+	redir /about-us /nosotros/ permanent
+	redir /products /casos/ permanent
+	redir /products/* /casos/ permanent
+	redir /preguntas-frecuentes /#preguntas permanent
+
+	try_files {path} {path}/index.html
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

@@ -1,0 +1,19 @@
+# FORITrelanzamiento: web nueva de ForIT (sitio estático)
+# Uso en forit-main-host:  cd ~/projects/forit-web-relanzamiento/.docker && docker compose up -d --build
+name: forit-web-relanzamiento
+services:
+  web:
+    restart: unless-stopped
+    build:
+      context: ../
+      dockerfile: .docker/web.Dockerfile
+      args:
+        SITE: ${SITE:-staging}
+    image: forit-web-relanzamiento-${SITE:-staging}
+    ports:
+      - "${FRONTEND_PORT:-5032}:4173"
+    mem_limit: 64m
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4173/ | grep -q 'ForIT' || exit 1"]
+      interval: 30s
+      timeout: 5s

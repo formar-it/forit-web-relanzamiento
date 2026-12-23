@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>ForIT — Guía para quien implementa la web</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0A6AF7}a:hover{color:#6A46E0}
+.doc{max-width:1040px;margin:0 auto;padding:72px 40px 96px;box-sizing:border-box;font-family:'Nunito',system-ui,sans-serif;color:#110A26}
+.doc h2{margin:56px 0 16px;font-size:28px;line-height:1.2;font-weight:800;text-transform:uppercase}
+.doc h3{margin:28px 0 10px;font-size:20px;font-weight:800}
+.doc p,.doc li{font-size:16px;line-height:1.6}
+.doc table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;margin:8px 0 8px}
+.doc th{text-align:left;background:#F5F4FA;font-weight:800;padding:10px 12px;border:1px solid #DEDCEA}
+.doc td{padding:10px 12px;border:1px solid #DEDCEA;vertical-align:top}
+.doc pre{background:#110A26;color:#EBECF0;border-radius:16px;padding:20px;font-size:13px;line-height:1.55;overflow-x:auto;white-space:pre}
+.doc code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F5F4FA;padding:1px 6px;border-radius:6px}
+.sw{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:8px;border:1px solid #DEDCEA}
+.scroll{overflow-x:auto}
+</style>
+</helmet>
+<div class="doc">
+  <p style="margin:0; font-size:14px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#6A46E0">Guía de implementación · versión 1 · 16/11/2026</p>
+  <h1 style="margin:12px 0 16px; font-size:44px; line-height:1.1; font-weight:800">Web de ForIT Software Factory: cómo implementar este diseño</h1>
+  <p>Esta guía es para el equipo (o el Claude) que va a programar la nueva forit.ar. Todas las páginas de este lienzo, en escritorio y en celular, son la referencia visual y de contenido. Ante cualquier duda de color, tipografía o tono, manda el design system <a href="https://claude.ai/artifact/7DsaV9m7mQJgUJL58SEt47">ForIT</a>. El diagnóstico completo está en el documento <a href="https://claude.ai/artifact/FJEknYopgANHz6bRnX6Y6n">Relanzamiento ForIT</a>.</p>
+  <p><b>Regla de oro:</b> no inventar datos. Todo texto entre corchetes [ ] es un dato a completar por ForIT; si no llega, se oculta el bloque, nunca se publica el corchete.</p>
+
+  <h2>1. Objetivo del sitio</h2>
+  <p>Que un posible cliente entienda en segundos qué hace ForIT, confíe en que puede hacerlo bien y <b>agende una reunión</b>. Toda decisión de implementación se evalúa contra ese objetivo. El sitio no muestra contenidos de la fundación (talento, donaciones, ONGs) ni la marca Formar.</p>
+
+  <h2>2. Páginas y direcciones</h2>
+  <div class="scroll"><table>
+    <tr><th>Página</th><th>Dirección</th><th>Artboard de referencia</th></tr>
+    <tr><td>Inicio</td><td><code>/</code></td><td>1 · Inicio</td></tr>
+    <tr><td>Servicios (los 5 juntos, con anclas)</td><td><code>/servicios/</code></td><td>2 · Servicios</td></tr>
+    <tr><td>IA para empresas</td><td><code>/ia-para-empresas/</code></td><td>2b</td></tr>
+    <tr><td>Desarrollo de software a medida</td><td><code>/desarrollo-de-software/</code></td><td>2c</td></tr>
+    <tr><td>Outsourcing IT</td><td><code>/outsourcing-it/</code></td><td>2d</td></tr>
+    <tr><td>Staffing IT</td><td><code>/staffing-it/</code></td><td>2e</td></tr>
+    <tr><td>Hosting</td><td><code>/hosting/</code></td><td>2f</td></tr>
+    <tr><td>Casos (índice)</td><td><code>/casos/</code></td><td>Sección "Casos de éxito" del inicio, en grilla</td></tr>
+    <tr><td>Caso AMIA</td><td><code>/casos/amia/</code></td><td>3</td></tr>
+    <tr><td>Caso La Liga</td><td><code>/casos/la-liga/</code></td><td>3b</td></tr>
+    <tr><td>Caso El Click</td><td><code>/casos/el-click/</code></td><td>3c</td></tr>
+    <tr><td>Caso Montessori Sunrise</td><td><code>/casos/montessori-sunrise/</code></td><td>3d</td></tr>
+    <tr><td>Caso Quality Travel</td><td><code>/casos/quality-travel/</code></td><td>3e</td></tr>
+    <tr><td>Caso Estación R</td><td><code>/casos/estacion-r/</code></td><td>3f</td></tr>
+    <tr><td>Caso ZLE Store (caso destacado de la home)</td><td><code>/casos/zle-store/</code></td><td>3g</td></tr>
+    <tr><td>Nosotros</td><td><code>/nosotros</code></td><td>4 · Nosotros</td></tr>
+    <tr><td>Preguntas frecuentes</td><td><code>/preguntas-frecuentes</code></td><td>Sección de preguntas del inicio, completa</td></tr>
+    <tr><td>Contacto</td><td><code>/contacto</code></td><td>5 · Contacto</td></tr>
+    <tr><td>Recursos (fase 2)</td><td><code>/recursos/&lt;titulo&gt;</code></td><td>Mismo estilo que Nosotros, columna de texto de 720 px</td></tr>
+  </table></div>
+  <h3>Redirecciones permanentes (301) desde la web actual</h3>
+  <div class="scroll"><table>
+    <tr><th>Dirección actual</th><th>Redirige a</th></tr>
+    <tr><td><code>/services</code></td><td><code>/servicios</code></td></tr>
+    <tr><td><code>/about-us</code></td><td><code>/nosotros</code></td></tr>
+    <tr><td><code>/products</code></td><td><code>/casos</code></td></tr>
+    <tr><td><code>/products/&lt;id&gt;/detail</code></td><td><code>/casos/&lt;nombre-del-cliente&gt;</code> (una por cada uno de los 8 casos actuales)</td></tr>
+    <tr><td><code>/talent</code></td><td>No se redirige: queda activa. El botón "Talento job-ready" de la portada de /staffing-it/ lleva a <code>https://forit.ar/talent</code>.</td></tr>
+    <tr><td><code>/donate</code></td><td>[Definir con ForIT: sitio de la fundación o inicio]</td></tr>
+  </table></div>
+
+  <h2>3. Estilos (tokens del design system)</h2>
+  <div class="scroll"><table>
+    <tr><th>Uso</th><th>Color</th><th>Nota</th></tr>
+    <tr><td>Fondo general</td><td><span class="sw" style="background:#110A26"></span>#110A26 (noche)</td><td>Tema oscuro por defecto</td></tr>
+    <tr><td>Bandas alternas y tarjetas</td><td><span class="sw" style="background:#1B1236"></span>#1B1236 (noche-elevada)</td><td></td></tr>
+    <tr><td>Texto principal</td><td><span class="sw" style="background:#EBECF0"></span>#EBECF0 (bruma)</td><td>Sobre fondos oscuros</td></tr>
+    <tr><td>Texto secundario</td><td><span class="sw" style="background:#B9B5CC"></span>#B9B5CC</td><td>8,9:1 sobre noche</td></tr>
+    <tr><td>Segunda parte de títulos</td><td><span class="sw" style="background:#B58CFF"></span>#B58CFF (acento-violeta)</td><td>Claro: #6A46E0</td></tr>
+    <tr><td>Links sobre oscuro</td><td><span class="sw" style="background:#7FA9FF"></span>#7FA9FF (acento)</td><td>Cifras grandes también</td></tr>
+    <tr><td>Botón principal</td><td><span class="sw" style="background:#0A6AF7"></span>#0A6AF7 con texto #FFFFFF</td><td>Hover #2D7CFF</td></tr>
+    <tr><td>Tarjeta translúcida</td><td>Fondo #FFFFFF14, borde 1px #FFFFFF59</td><td>Radio 24px</td></tr>
+    <tr><td>Divisores</td><td><span class="sw" style="background:#3A2F63"></span>#3A2F63</td><td></td></tr>
+    <tr><td>Sección clara (preguntas, formularios densos)</td><td>Fondo #F5F4FA, tarjetas #FFFFFF, borde #DEDCEA, texto #110A26 / #5B5670</td><td></td></tr>
+    <tr><td>Degradado institucional (portada y cierre)</td><td colspan="2"><code>radial-gradient(110% 90% at 100% 0%, #9262D9 0%, transparent 58%), linear-gradient(165deg, #1758D5 0%, #2D1D6B 42%, #090108 100%)</code>. Nunca texto sobre el resplandor de la esquina superior derecha.</td></tr>
+    <tr><td>Barra de marca y viñetas</td><td colspan="2"><code>linear-gradient(90deg, #0A6AF7, #9573FC, #DE78FF)</code>. Barra de 240 × 5 px en el pie; viñetas = círculo de 14 px con el degradado.</td></tr>
+  </table></div>
+  <h3>Tipografía: Nunito (Google Fonts, pesos 400, 600, 700, 800)</h3>
+  <div class="scroll"><table>
+    <tr><th>Elemento</th><th>Escritorio</th><th>Celular</th><th>Peso</th></tr>
+    <tr><td>Título de portada (H1)</td><td>52–56 px, interlineado 1.1</td><td>36 px</td><td>800</td></tr>
+    <tr><td>Título de sección (H2)</td><td>40–44 px, en mayúsculas, segunda parte en violeta</td><td>30 px</td><td>800</td></tr>
+    <tr><td>Título de tarjeta (H3)</td><td>20–26 px</td><td>20 px</td><td>800</td></tr>
+    <tr><td>Bajada</td><td>20–21 px, interlineado 1.55</td><td>18 px</td><td>400</td></tr>
+    <tr><td>Cuerpo</td><td>16–17 px, interlineado 1.6</td><td>16 px</td><td>400</td></tr>
+    <tr><td>Etiqueta de sección</td><td>14 px, mayúsculas, espaciado 0.12em</td><td>14 px</td><td>800</td></tr>
+    <tr><td>Cifra destacada</td><td>52 px</td><td>40 px</td><td>800</td></tr>
+  </table></div>
+  <p>Espaciado vertical entre secciones: 96–112 px en escritorio, 64 px en celular. Ancho máximo del contenido: 1200 px con 32 px de margen lateral (20 px en celular).</p>
+
+  <h2>4. Componentes</h2>
+  <div class="scroll"><table>
+    <tr><th>Componente</th><th>Comportamiento</th></tr>
+    <tr><td>Encabezado</td><td>Fijo arriba al hacer scroll, fondo noche al 90%. Debajo de 600 px de ancho: logo + botón "Agendá una reunión" + botón de menú de tres rayas (<code>aria-label="Abrir menú"</code>) que despliega los links. Ver la sección 4 quater.</td></tr>
+    <tr><td>Logo</td><td>Archivo oficial <code>forit-logo-fondo-oscuro.svg</code> (ya cargado en este lienzo). En secciones claras, isotipo + "forIT" en #110A26 o <code>forit-logo-fondo-claro.svg</code>.</td></tr>
+    <tr><td>Estilo del Brief FORIT (obligatorio)</td><td>La home toma el lenguaje visual del brief, aplicado como página web (no como láminas): dibujo de línea blanca = contorno del isotipo (tres nodos unidos por brazos diagonales; archivos <code>linea-isotipo-abajo.svg</code> y <code>linea-isotipo-arriba.svg</code>), grande y siempre cortado contra un solo borde (arriba o abajo) por el centro de los dos nodos laterales, de modo que se vean la mitad de esos nodos, los brazos y el nodo central completo, como en el brief; nunca en una esquina ni detrás de texto; isotipo a color junto al título de portada; títulos en degradado azul → violeta → rosa (#0A6AF7 → #9573FC → #DE78FF); tarjetas de vidrio con borde blanco 1,5px al 70% y radio 28px; íconos de línea en degradado; casos sobre blanco con capturas de radio 18px; logos de clientes en tarjetas sobre blanco. La barra degradada va una sola vez, arriba del pie de página. Lema: "Conectamos Futuros".</td></tr>
+    <tr><td>Botón principal</td><td>Píldora azul, mínimo 52 px de alto (44 en el encabezado). Siempre lleva a la agenda: <code>https://calendar.app.google/L4htNKd7kJxq9yXY7</code>, abre en pestaña nueva.</td></tr>
+    <tr><td>Botón secundario</td><td>Píldora con borde translúcido.</td></tr>
+    <tr><td>Tarjeta de servicio</td><td>Translúcida; la de Automatización con IA va destacada en azul (una sola destacada por sección).</td></tr>
+    <tr><td>Tarjeta de caso</td><td>Toda la tarjeta es un link al caso. Captura real arriba en proporción 16:10.</td></tr>
+    <tr><td>Paso numerado</td><td>Círculo de 40 px con el degradado y el número.</td></tr>
+    <tr><td>Preguntas frecuentes</td><td>Acordeón accesible (<code>details/summary</code> o equivalente); la primera abierta.</td></tr>
+    <tr><td>Testimonio</td><td>Cita + nombre, cargo y organización. No se publica sin autorización escrita del cliente.</td></tr>
+    <tr><td>Franja de clientes</td><td>12 logos en recuadros, en una cinta que se desplaza sola y sin cortes (los logos van duplicados; la copia lleva <code>aria-hidden</code>). Se frena al pasar el mouse.</td></tr>
+    <tr><td>Botón flotante de WhatsApp</td><td>Abajo a la derecha, 56 px, con <code>aria-label</code>. Link <code>https://wa.me/5491169072681</code> con mensaje precargado "Hola, quiero consultar por un desarrollo".</td></tr>
+  </table></div>
+
+  <h2>4 bis. Animaciones (todas las páginas)</h2>
+  <p>Servicio, Caso, Nosotros y Contacto usan el mismo encabezado, pie, botón flotante de WhatsApp, estilos y animaciones que la home (entrada de la portada, aparición al bajar, pasos que se dibujan, brillo en botones, línea blanca que se traza en el cierre). En Contacto no va el dibujo en líneas porque quedaría detrás del formulario.</p>
+  <p><b>Títulos que se encienden:</b> en los títulos grandes (clase <code>lit</code>) cada palabra va en un <code>span</code> y pasa de gris (#5E5878) a su color final mientras la sección entra en pantalla, palabra por palabra. Sin soporte o con movimiento reducido se ven directamente en su color final.</p>
+  <p><b>Fila de servicios (página Servicios):</b> una sola fila de 5 tarjetas chicas numeradas (01 a 05) que queda fija debajo del encabezado al bajar; cada una lleva con un ancla a su bloque de la misma página, con desplazamiento suave (sin desplazamiento suave si el usuario tiene activado "reducir movimiento"), y el título del bloque tiene que quedar visible debajo del encabezado y de la fila. Entran escalonadas y al pasar el mouse la tarjeta sube 2 px, el borde se pone rosa, el número crece y aparece una línea de color debajo. En celular la fila se desliza de costado. Los bloques de Servicios no llevan dibujos: los dibujos animados de cada servicio van en la portada de su página propia (sección 4 ter).</p>
+  <p>Objetivo: darle ritmo a la página sin volverla pesada. Referencias: ingenia.la y snoopconsulting.com. Todo está implementado en CSS en el diseño de la home; replicarlo igual. Usar solo <code>transform</code>/<code>translate</code>/<code>opacity</code> (nada que mueva el layout).</p>
+  <ul>
+    <li><b>Portada:</b> los textos entran en cascada al cargar (subida de 26 px, 0,9 s). Debajo del título, la línea "Creamos …" escribe y borra en bucle: <i>apps</i> → <i>sistemas de gestión</i> → <i>automatizaciones con IA</i> (ciclo de 9 s, cursor violeta). Ver el recuadro obligatorio de abajo.</li>
+    <li><b>Isotipo de la portada:</b> flota suave (6 s), chico y sutil: 280 px en la home y 220 px en las demás páginas, con 75% de opacidad. En celular no se muestra. Sin dibujos ni redes de puntos de fondo.</li>
+    <li><b>Logos de clientes:</b> cinta continua (48 s por vuelta), pausa al pasar el mouse, bordes desvanecidos.</li>
+    <li><b>Aparición al bajar:</b> encabezados y tarjetas de cada sección suben y aparecen al entrar en pantalla; las tarjetas de una misma fila entran escalonadas. En el diseño se usa <code>animation-timeline: view()</code>; para navegadores sin soporte usar IntersectionObserver (el contenido nunca debe quedar oculto si falla el script).</li>
+    <li><b>Cómo trabajamos:</b> los números 01 a 04 se ven siempre fijos (sin contador) y la línea de color de cada paso se dibuja de izquierda a derecha, uno detrás del otro.</li>
+    <li><b>Casos de éxito:</b> al pasar el mouse la tarjeta se eleva y la captura hace un zoom suave dentro de su recuadro.</li>
+    <li><b>Cierre:</b> el dibujo en líneas blancas del isotipo se traza solo mientras la sección entra en pantalla (SVG con <code>stroke-dashoffset</code>).</li>
+    <li><b>Botones:</b> "Agendá una reunión" tiene un brillo que lo recorre cada 5 s; el botón de WhatsApp late suave.</li>
+    <li><b>Obligatorio:</b> con <code>prefers-reduced-motion: reduce</code> se apagan todas las animaciones y se muestra todo estático (en la portada queda "Creamos apps").</li>
+  </ul>
+  <div style="border:2px solid #DE78FF; border-radius:16px; padding:20px 24px; margin:16px 0; background:#DE78FF14">
+    <p style="margin:0 0 10px"><b>Obligatorio: texto rotativo de la portada ("Creamos …")</b>. La animación se mantiene tal cual, pero Google, las IA y los lectores de pantalla tienen que leer la frase completa.</p>
+    <ul style="margin:0">
+      <li>Las tres opciones (<i>apps</i>, <i>sistemas de gestión</i>, <i>automatizaciones con IA</i>) están escritas en el HTML inicial, generado en el servidor o estático. No se insertan con JavaScript al correr la animación.</li>
+      <li>Antes de la animación va la frase completa como texto real, oculto a la vista con una clase <code>sr-only</code> (no con <code>display:none</code>): <code>&lt;span class="sr-only"&gt;Creamos apps, sistemas de gestión y automatizaciones con IA.&lt;/span&gt;</code>. La parte animada lleva <code>aria-hidden="true"</code>. Así está en el diseño de la home.</li>
+      <li>Nunca puede verse "Creamos" solo: sin JavaScript, sin soporte de animación o con movimiento reducido se muestra "Creamos apps" fijo.</li>
+      <li>La bajada de abajo ("Desarrollamos software a medida: apps, sistemas de gestión o automatizaciones con IA…") se mantiene como texto normal: refuerza lo mismo para Google.</li>
+    </ul>
+  </div>
+
+  <h2>4 ter. Páginas propias por servicio (obligatorio para posicionamiento)</h2>
+  <p>La página <code>/servicios/</code> queda como está en el diseño: los 5 servicios juntos, con la fila de números y anclas. Además, cada servicio tiene <b>su propia página</b>, para que Google y las IA la muestren cuando alguien busca ese servicio. En cada bloque de <code>/servicios/</code> el botón "Ver servicio completo →" lleva a su página.</p>
+  <p><b>Las 5 páginas están diseñadas en el lienzo con sus textos validados</b> (tableros 2b a 2f): copiarlas tal cual. Todas usan la misma estructura: portada con ruta (Inicio / Servicios / nombre), un solo botón de agenda y el dibujo animado del servicio a la derecha; "Para quién es"; "Qué incluye" en tarjetas (Hosting lleva 8, en 2 filas de 4); "Cómo lo hacemos" con 3 pasos y beneficios; "Otros servicios de ForIT" y el cierre con agenda. <b>Las páginas de servicio no llevan preguntas frecuentes</b>: las preguntas van solo en la home.</p>
+  <div class="scroll"><table>
+    <tr><th>Dirección</th><th>Título para Google</th><th>Descripción para Google</th><th>Título de la página (H1)</th></tr>
+    <tr><td>/desarrollo-de-software/</td><td>Desarrollo de software a medida en Buenos Aires | ForIT</td><td>Apps y sistemas de gestión hechos a la medida de tu empresa: el producto y los datos son tuyos, sin licencias. Desde Buenos Aires, Argentina para el mundo.</td><td>Desarrollo de software a medida para empresas (tablero 2c del lienzo, textos validados)</td></tr>
+    <tr><td>/ia-para-empresas/</td><td>IA para empresas en Buenos Aires: automatización de procesos | ForIT</td><td>Automatizamos carga de datos, atención al cliente con bots, controles y reportes con inteligencia artificial. Empezamos chico y sin riesgos.</td><td>Inteligencia artificial para empresas</td></tr>
+    <tr><td>/outsourcing-it/</td><td>Outsourcing IT: tu equipo de desarrollo | ForIT</td><td>Alquilá un equipo de desarrollo por horas mensuales (tech lead, PM y developers) que gestiona tu proyecto de punta a punta.</td><td>Tercerizá tu área de tecnología (tablero 2d del lienzo, textos validados)</td></tr>
+    <tr><td>/staffing-it/</td><td>Staffing IT en Buenos Aires: talento ready-to-work | ForIT</td><td>Sumá a tu empresa talento IT entrenado en proyectos reales, listo para trabajar. Desde Buenos Aires, Argentina para el mundo.</td><td>Sumá talento IT a tu equipo</td></tr>
+    <tr><td>/hosting/</td><td>Hosting para tu software | ForIT Buenos Aires</td><td>Alojamos el software que desarrollamos: un solo proveedor para el desarrollo, el alojamiento y las actualizaciones.</td><td>Alojamiento para tu software</td></tr>
+  </table></div>
+  <ul>
+    <li><b>Sin textos duplicados:</b> en <code>/servicios/</code> va el resumen; en cada página propia, el detalle con otras palabras. No copiar los mismos párrafos.</li>
+    <li>Cada página lleva datos estructurados <code>Service</code> (con <code>areaServed</code>: Buenos Aires, Argentina, Latinoamérica) y <code>BreadcrumbList</code>; URL canónica propia; y entra en el <code>sitemap.xml</code>.</li>
+    <li>Las 5 páginas tienen sus textos validados en el lienzo: no se escribe ningún texto nuevo sin pasarlo antes por ForIT.</li>
+    <li><b>Mantenimiento:</b> si cambia un texto, un dato o un estilo que se repite (teléfono, pie, menú, botones, pasos, descripción de un servicio), se actualiza en <b>todas</b> las páginas donde aparece: home, Servicios y las 5 páginas propias. Conviene armar el encabezado, el pie y los bloques comunes como componentes reutilizables para cambiarlos en un solo lugar.</li>
+  </ul>
+
+  <h2>4 quater. Versión celular (obligatoria)</h2>
+  <p>Cada página tiene su vista de celular en el lienzo (tableros "Celular · …", 390 px de ancho, a la derecha de esta guía). Son la referencia para todo lo que mida <b>menos de 600 px</b> de ancho. El diseño de celular sale del mismo HTML que el de escritorio (no son páginas aparte): se resuelve con CSS, así un cambio de texto se hace una sola vez.</p>
+  <ul>
+    <li><b>Encabezado:</b> 68 px de alto. Solo el logo (101 × 36 px), el botón "Agendá una reunión" (44 px de alto, letra de 14 px) y el botón de menú de tres rayas (44 × 44 px) que despliega los links.</li>
+    <li><b>Márgenes:</b> 20 px a la izquierda y a la derecha en todas las secciones, iguales de los dos lados. Cada sección tiene 64 px de aire arriba y abajo. Entre tarjetas, 20 px; entre los pasos de "Cómo trabajamos", 40 px.</li>
+    <li><b>Columnas:</b> todo pasa a una sola columna (tarjetas, pasos, casos, formulario, pie). Usar <code>minmax(0, 1fr)</code> y <code>min-width: 0</code> para que ningún texto empuje la página hacia los costados.</li>
+    <li><b>Letra:</b> título principal (H1) 34 px; títulos de sección 28 px; bajadas 18 px; texto de tarjetas 16 px; etiquetas en mayúsculas 12 px con espaciado 0,08em. El texto rotativo de la portada baja a 22 px.</li>
+    <li><b>Botones:</b> todos con el mismo estilo: ancho completo, 52 px de alto, letra de 17 px en negrita y texto centrado. Los links de texto que van debajo de un botón ("Agendá una reunión →") también van centrados.</li>
+    <li><b>Isotipo de la portada:</b> no se muestra en celular.</li>
+    <li><b>Fila de servicios</b> (página Servicios): se desliza de costado y queda fija debajo del encabezado.</li>
+    <li><b>Prueba obligatoria:</b> revisar cada página a 390 px y a 360 px de ancho. No puede haber barra de desplazamiento horizontal ni ningún texto, botón o tarjeta que se pase del borde.</li>
+  </ul>
+
+  <h2>4 quinquies. Páginas de casos de éxito</h2>
+  <p>Cada caso tiene su propia página, diseñada en el lienzo con textos validados (tableros 3 a 3g). Todas usan la misma estructura: portada con ruta, logo del cliente y 3 etiquetas; título y bajada; captura del proyecto en un marco de navegador (21:9); "Qué necesitaban", "Qué construimos" y "Qué cambió"; funcionalidades en tarjetas (ZLE Store lleva 6, en 2 filas de 3); "Otros proyectos" (3 casos) y el cierre. <b>Las páginas de casos no llevan sección de resultados con cifras ni testimonios</b>: los testimonios van solo en la home. Las tarjetas de casos de la home y de "Otros proyectos" llevan a la página de cada caso.</p>
+  <div class="scroll"><table>
+    <tr><th>Dirección</th><th>Título para Google</th><th>Descripción para Google</th></tr>
+    <tr><td>/casos/amia/</td><td>Caso AMIA: software de selección de personal a medida | ForIT</td><td>Software de reclutamiento (ATS) a medida para el servicio de empleo de AMIA: candidatos, vacantes, pagos y reportes en un solo sistema.</td></tr>
+    <tr><td>/casos/la-liga/</td><td>Caso La Liga: app para gestionar torneos de fútbol | ForIT</td><td>App mobile para una liga de fútbol infantil: fixture, resultados en vivo, fichajes y pagos de cuotas de 150 clubes en una sola app.</td></tr>
+    <tr><td>/casos/el-click/</td><td>Caso El Click: tienda online a medida sin comisiones | ForIT</td><td>Plataforma de venta de bolsones agroecológicos, autoadministrable y sin costos extras por venta, con pedidos y entrega semanal.</td></tr>
+    <tr><td>/casos/montessori-sunrise/</td><td>Caso Montessori Sunrise: app de gestión escolar | ForIT</td><td>App de gestión escolar: observación de cada niño, actividades de los guías, comunicación con las familias y cobro de cuotas.</td></tr>
+    <tr><td>/casos/quality-travel/</td><td>Caso Quality Travel: plataforma de reservas de viajes | ForIT</td><td>Plataforma dinámica y autoadministrable de venta de tours, itinerarios y circuitos para operadores turísticos.</td></tr>
+    <tr><td>/casos/estacion-r/</td><td>Caso Estación R: plataforma de cursos online | ForIT</td><td>Plataforma para vender, administrar y dictar cursos online sincrónicos y asincrónicos, con pagos integrados.</td></tr>
+    <tr><td>/casos/zle-store/</td><td>Caso ZLE Store: plataforma de venta mayorista a medida | ForIT</td><td>Tienda online mayorista a medida: pedidos, remitos, stock en varios locales y depósitos, usuarios y permisos, y app para el depósito.</td></tr>
+  </table></div>
+  <p>La palabra "ATS" va solo en la descripción para Google del caso AMIA, no en los textos que lee el cliente. Cada página de caso lleva datos estructurados <code>BreadcrumbList</code> y entra en el <code>sitemap.xml</code>.</p>
+
+  <h2>5. Formulario de contacto</h2>
+  <p>Campos: nombre, empresa, mail, qué necesita, presupuesto estimado (rangos en USD a definir por ForIT), mensaje. Validar mail. Protección contra spam con Cloudflare Turnstile o campo oculto. Al enviar: mensaje de agradecimiento con el botón de la agenda.</p>
+  <p><b>Envío de mails:</b> el formulario necesita un servicio de envío de mails (por ejemplo, Resend o el de Google Workspace). Su costo no está incluido y se informa como extra. Destino: hola@forit.ar.</p>
+
+  <h2>6. Posicionamiento en Google y en IA (obligatorio)</h2>
+  <h3>Por página</h3>
+  <div class="scroll"><table>
+    <tr><th>Página</th><th>Título (máx. 60 caracteres)</th><th>Descripción (máx. 155 caracteres)</th></tr>
+    <tr><td>Inicio</td><td>Software a medida en Buenos Aires, Argentina y Latinoamérica | ForIT</td><td>Software Factory en Buenos Aires: apps, sistemas de gestión y automatización con IA para pymes de Argentina y Latinoamérica. Agendá una reunión.</td></tr>
+    <tr><td>Servicios (/servicios/)</td><td>Servicios IT para empresas en Buenos Aires | ForIT</td><td>Software a medida, IA para empresas, outsourcing, staffing IT y hosting para pymes de Argentina y Latinoamérica. Agendá una reunión.</td></tr>
+    <tr><td>Páginas propias de cada servicio</td><td colspan="2">Ver la tabla de la sección 4 ter.</td></tr>
+    <tr><td>Páginas de casos</td><td colspan="2">Ver la tabla de la sección 4 quinquies.</td></tr>
+    <tr><td>Resto</td><td colspan="2">Mismo criterio: qué es + marca; descripción con beneficio y llamado a la acción. Un solo H1 por página. <b>Ubicación obligatoria:</b> "Buenos Aires" y "Argentina" aparecen escritos en el título de la home, en el pie de todas las páginas ("Software Factory: trabajamos desde Buenos Aires, Argentina para el mundo.") y en la pregunta frecuente "¿Dónde están?".</td></tr>
+  </table></div>
+  <h3>Requisitos técnicos</h3>
+  <ul>
+    <li>Contenido visible en el HTML inicial (generado en el servidor o estático), como la web actual.</li>
+    <li>Etiquetas Open Graph y Twitter en cada página, con imagen de 1200 × 630 px con la identidad del brief.</li>
+    <li><code>lang="es-AR"</code>, URL canónica, <code>sitemap.xml</code> actualizado con todas las direcciones nuevas.</li>
+    <li><code>robots.txt</code> que permita GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot y Google-Extended. Verificar en Cloudflare que el bloqueo de bots de IA esté desactivado.</li>
+    <li>Archivo <code>/llms.txt</code> con: qué es ForIT, servicios, industrias, casos con link, contacto.</li>
+    <li>Datos estructurados JSON-LD: Organization + ProfessionalService en todas las páginas; Service en cada servicio; FAQPage en preguntas frecuentes; BreadcrumbList en servicios y casos.</li>
+    <li>Rendimiento: imágenes en WebP con ancho y alto declarados; carga diferida debajo de la primera pantalla; objetivo LCP menor a 2,5 s en celular.</li>
+  </ul>
+  <h3>Ejemplo de datos estructurados (completar los corchetes)</h3>
+  <pre>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "ForIT Software Factory",
+  "url": "https://forit.ar/",
+  "logo": "https://forit.ar/[ruta-del-logo].svg",
+  "description": "Desarrollo de software a medida, servicios IT y automatización de procesos con IA.",
+  "telephone": "+5491169072681",
+  "email": "hola@forit.ar",
+  "areaServed": ["AR", "Latinoamérica"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Buenos Aires", "addressCountry": "AR" },
+  "sameAs": ["https://www.linkedin.com/company/forit-software-factory/"]
+}
+&lt;/script&gt;</pre>
+
+  <h2>7. Medición</h2>
+  <ul>
+    <li>Google Analytics 4 con estos eventos como conversiones: <code>clic_agenda</code>, <code>clic_whatsapp</code>, <code>envio_formulario</code>.</li>
+    <li>Alta del sitio en Google Search Console y Bing Webmaster Tools, con el sitemap enviado.</li>
+    <li>Aviso de cookies que permita rechazar la medición no esencial.</li>
+  </ul>
+
+  <h2>8. Accesibilidad</h2>
+  <ul>
+    <li>Contraste mínimo 4,5:1 en todo el texto (los colores de esta guía ya cumplen).</li>
+    <li>Todo elemento clickeable es un link o botón real, con foco visible y al menos 44 px de alto.</li>
+    <li>Texto alternativo descriptivo en cada captura ("Pantalla de gestión de postulantes de la plataforma de AMIA").</li>
+    <li>Respetar "reducir movimiento" del sistema: sin animaciones automáticas en ese caso.</li>
+  </ul>
+
+  <h2>9. Contenido que debe entregar ForIT antes de publicar</h2>
+  <div class="scroll"><table>
+    <tr><th>Contenido</th><th>Dónde se usa</th></tr>
+    <tr><td>Logos oficiales en SVG (fondo oscuro y claro)</td><td>Encabezado, pie, Open Graph</td></tr>
+    <tr><td>Mail comercial @forit.ar</td><td>Contacto, pie, datos estructurados</td></tr>
+    <tr><td>Logos de los 12 clientes, con autorización</td><td>Franja de clientes, casos</td></tr>
+    <tr><td>Capturas reales de cada proyecto en buena resolución</td><td>Portada de cada caso, tarjetas de casos</td></tr>
+    <tr><td>OK de cada cliente para publicar su caso (en especial AMIA, por la cláusula de confidencialidad del contrato)</td><td>Páginas de casos</td></tr>
+    <tr><td>Autorización escrita de los testimonios de Javier Mendez (FICBA) y Milagros Campins (INERE)</td><td>Inicio</td></tr>
+    <tr><td>Rangos de presupuesto en USD</td><td>Formulario de contacto</td></tr>
+  </table></div>
+
+  <h2>10. Qué no se debe hacer</h2>
+  <ul>
+    <li>No incluir una sección de tecnologías o herramientas: el público es el dueño de una pyme, que no sabe de programación. La única excepción es la pregunta frecuente "¿Qué tecnologías utilizan?" de la home, que va como texto (no como logos).</li>
+    <li>La sección "Casos de éxito" de la home es nueva: fondo claro #F5F4FA, un caso destacado en dos columnas (ZLE Store: captura a la izquierda, logo del cliente, rubro, título, descripción y enlace sobre fondo #0F0A24 a la derecha) y una grilla de 6 tarjetas blancas en 2 filas de 3 (captura 16:10, logo del cliente en una plaquita que se superpone al borde de la captura, rubro, título, una línea de qué se resolvió y "Ver caso"). Las tarjetas suben 4 px al pasar el mouse. No usar carrusel.</li>
+    <li>No mostrar la marca Formar, Donar, ONGs ni inserción laboral. La única referencia a talento es el botón "Talento job-ready" de Staffing IT, que lleva a /talent.</li>
+    <li>No usar "accesible", "barato" ni lenguaje técnico ("sprint", "deploy", "API", "stack") en textos para clientes.</li>
+    <li>No publicar cifras, testimonios ni logos sin confirmación de ForIT.</li>
+    <li>No poner en la web los 15 días de garantía ni condiciones de contrato ("letra chica"): la web dice "Nos hacemos cargo de corregir cualquier error". Las condiciones van en cada propuesta comercial.</li>
+    <li>No agregar en Nosotros cifras ni la sección del equipo, ni el tiempo de respuesta en Contacto: se sacaron a pedido de ForIT.</li>
+    <li>No usar fotos de bancos de imágenes.</li>
+    <li>No agregar colores o tipografías fuera del design system.</li>
+  </ul>
+
+  <h2>11. Criterios para dar la web por terminada</h2>
+  <ul>
+    <li>Todas las páginas (home, Servicios, las 5 de servicio, los 6 casos, Nosotros y Contacto) se ven como en el lienzo en 1440 px y como su vista de celular en 390 px; a 1024 px no se rompe nada.</li>
+    <li>A 390 px y 360 px no hay barra de desplazamiento horizontal y los márgenes son iguales de los dos lados.</li>
+    <li>El botón de agenda funciona en todas las páginas.</li>
+    <li>Las direcciones viejas redirigen sin errores.</li>
+    <li>Prueba de resultados enriquecidos de Google sin errores en datos estructurados.</li>
+    <li>Las tres conversiones aparecen en Google Analytics al probarlas.</li>
+    <li>No queda ningún texto entre corchetes publicado.</li>
+    <li>La frase "Creamos apps, sistemas de gestión y automatizaciones con IA" aparece completa al ver el código fuente de la home y en la inspección de URL de Google Search Console (HTML renderizado).</li>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
