@@ -22,6 +22,19 @@
 	redir /products/* /casos/ permanent
 	redir /preguntas-frecuentes /#preguntas permanent
 
+	# Una sola dirección por página: /servicios lleva a /servicios/ (conserva ?utm_...)
+	@sinbarra {
+		not path */
+		file {path}/index.html
+		expression `{query} == ""`
+	}
+	redir @sinbarra {path}/ permanent
+	@sinbarraq {
+		not path */
+		file {path}/index.html
+		expression `{query} != ""`
+	}
+	redir @sinbarraq {path}/?{query} permanent
 	try_files {path} {path}/index.html
 	file_server
 
